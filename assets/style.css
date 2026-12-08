@@ -303,3 +303,32 @@ a:hover { color: var(--link-hover); }
   .kaart-blok { padding: 28px 22px; }
 }
 @media print { .opening::after, .kop::after { display: none; } .beweeg { opacity: 1 !important; transform: none !important; } }
+
+/* Locaties: interactieve kaart (08-12-2026) */
+.locaties { padding: 96px 0 104px; }
+.locaties .breed { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 64px; align-items: center; }
+.locaties h2, .locatiepagina .plaats h2 { font-family: var(--kop); font-weight: 700; line-height: 1.15; margin: 0; }
+.locaties h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 22px; }
+.locaties p:not(.label) { margin: 0 0 18px; }
+.locatiekaart { position: relative; isolation: isolate; }
+.locatiekaart object, .locatiekaart img { display: block; width: 100%; aspect-ratio: 1542 / 1746; background: #082419;
+  border: 1px solid rgba(232, 211, 162, 0.35); box-shadow: var(--schaduw); }
+.locatiekaart::before { content: ""; position: absolute; inset: 0; transform: translate(18px, 18px); border: 1px solid var(--champagne); opacity: 0.6; z-index: -1; }
+.locatie-raster { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 56px; align-items: start; padding: 44px 0 104px; }
+.locatiepagina .locatiekaart { position: sticky; top: 24px; }
+.plaatsen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.plaats { background: var(--vlak-licht); padding: 20px 22px; border-top: 3px solid var(--champagne); box-shadow: var(--schaduw);
+  scroll-margin-top: 24px; transition: box-shadow 0.3s, outline-color 0.3s; outline: 2px solid transparent; }
+.plaats h2 { font-size: 22px; }
+.plaats .aantal { margin: 6px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--label); }
+.plaats ul { margin: 12px 0 0; padding-left: 18px; font-size: 16px; line-height: 1.5; }
+.plaats:target { outline-color: var(--champagne); }
+@media screen and (max-width: 1000px) {
+  .locatie-raster { grid-template-columns: minmax(0, 1fr); }
+  .locatiepagina .locatiekaart { position: static; max-width: 640px; }
+}
+@media screen and (max-width: 900px) {
+  .locaties .breed { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .locatiekaart::before { transform: translate(10px, 10px); }
+}
+@media screen and (max-width: 560px) { .plaatsen { grid-template-columns: minmax(0, 1fr); } .locaties { padding: 64px 0 72px; } }
